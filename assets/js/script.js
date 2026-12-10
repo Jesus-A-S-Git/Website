@@ -10,6 +10,12 @@
     }
     function syncToggle() {
         if (toggle) toggle.setAttribute('aria-pressed', isDark() ? 'true' : 'false');
+        // Match the browser UI colour to a picked theme; with no pick, the media-query metas apply
+        if (root.hasAttribute('data-theme')) {
+            document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) {
+                m.setAttribute('content', isDark() ? '#161514' : '#fbfaf8');
+            });
+        }
     }
     if (toggle) {
         toggle.hidden = false;
@@ -29,6 +35,69 @@
     document.querySelectorAll('[data-print]').forEach(function (btn) {
         btn.addEventListener('click', function () { window.print(); });
     });
+    // Give "Save as PDF" a clean default file name
+    var prevTitle = document.title;
+    window.addEventListener('beforeprint', function () {
+        prevTitle = document.title;
+        document.title = 'Jesus A. Saenz – Résumé';
+    });
+    window.addEventListener('afterprint', function () { document.title = prevTitle; });
+
+    // Section nav: mark the section currently in view
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.section-nav a[href^="#"]'));
+    var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    if (navLinks.length && sections.every(Boolean)) {
+        var navList = navLinks[0].closest('ul');
+        var current = -1;
+        var ticking = false;
+        function update() {
+            ticking = false;
+            var line = window.innerHeight * 0.3;
+            var idx = -1;
+            sections.forEach(function (sec, i) {
+                if (sec.getBoundingClientRect().top <= line) idx = i;
+            });
+            // At the very bottom, the last (short) section counts as current,
+            // unless a link to an earlier section that is on screen was just followed
+            if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+                idx = (pinned >= 0 && sections[pinned].getBoundingClientRect().top < window.innerHeight) ? pinned : sections.length - 1;
+            }
+            if (idx === current) return;
+            current = idx;
+            navLinks.forEach(function (a, i) {
+                if (i === idx) a.setAttribute('aria-current', 'true');
+                else a.removeAttribute('aria-current');
+            });
+            // Keep the active link visible in the scrollable row (mobile) without moving the page
+            var link = navLinks[idx];
+            if (link && navList.scrollWidth > navList.clientWidth) {
+                var left = link.offsetLeft - navList.offsetLeft;
+                if (left < navList.scrollLeft || left + link.offsetWidth > navList.scrollLeft + navList.clientWidth) {
+                    navList.scrollLeft = left - 16;
+                }
+            }
+        }
+        function onScroll() {
+            if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+        }
+        // Remember which section a followed link (or the page's #hash) points at; forget it once the reader scrolls
+        var pinned = -1;
+        function pinHash() {
+            var id = location.hash.slice(1) === 'leadership' ? 'volunteering' : location.hash.slice(1);
+            pinned = sections.map(function (s) { return s.id; }).indexOf(id);
+        }
+        pinHash();
+        window.addEventListener('hashchange', function () { pinHash(); onScroll(); });
+        navLinks.forEach(function (a, i) {
+            a.addEventListener('click', function () { pinned = i; onScroll(); });
+        });
+        ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+            window.addEventListener(type, function () { pinned = -1; }, { passive: true });
+        });
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        update();
+    }
 
     // If a photo can't load, drop its figure rather than show a broken image
     document.querySelectorAll('figure img').forEach(function (img) {
