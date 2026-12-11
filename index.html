@@ -25,12 +25,9 @@
     <meta name="theme-color" content="#161514" media="(prefers-color-scheme: dark)">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preconnect" href="https://commons.wikimedia.org">
     <link rel="preconnect" href="https://upload.wikimedia.org">
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600&amp;display=swap"></noscript>
     <link rel="stylesheet" href="assets/css/styles.css">
     <script>
         try {
@@ -70,31 +67,38 @@
     <a class="skip-link" href="#content">Skip to content</a>
 
     <div class="page" id="top">
-        <header class="masthead">
+        <header class="masthead" id="about">
             <div class="masthead-top">
-                <h1 class="name">Jesus A. Saenz</h1>
+                <p class="eyebrow">Composites&nbsp;· Materials&nbsp;&amp;&nbsp;processes&nbsp;· Supplier&nbsp;quality</p>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dark theme" title="Toggle dark theme" aria-pressed="false" hidden>
                     <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
                     <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
                 </button>
             </div>
-            <p class="role">Materials, Physics &amp; Process Engineer III at Boeing · Seattle area, WA · U.S. citizen</p>
-            <p class="intro">I qualify composite materials and processes at Boeing. Before that I spent two and a half years as a Supplier Quality Engineer, running more than 50 investigations into supplier defect escapes and leading the effort to standardize how 3,000+ suppliers report quality issues. I've worked in aerospace quality and materials since 2020.</p>
-            <ul class="links">
-                <li><a href="https://www.linkedin.com/in/jesus-a-saenz/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a></li>
-                <li><a href="https://github.com/Jesus-A-S-Git" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in new tab)</span></a></li>
-                <li hidden data-print-item><button type="button" class="link-button" data-print>Print résumé</button></li>
+            <h1 class="name">Jesus A. Saenz</h1>
+            <p class="title">Materials, Physics &amp; Process Engineer III at Boeing</p>
+            <p class="meta">Seattle area,&nbsp;WA&nbsp;· U.S.&nbsp;citizen&nbsp;· English and&nbsp;Spanish</p>
+            <p class="intro">I qualify composite materials and processes at Boeing. Before that I spent two and a half years as a Supplier Quality Engineer on Boeing's Notice of Investigation team, investigating supplier defect escapes. I've worked in aerospace quality and materials since 2020.</p>
+            <ul class="glance" aria-label="At a glance">
+                <li><a href="#exp-sqe"><strong>50+</strong> <span>defect-escape investigations led</span></a></li>
+                <li><a href="#proj-notification"><strong>3,000+</strong> <span>suppliers on one notification process</span></a></li>
+                <li><a href="#proj-notification"><strong>17%</strong> <span>fewer supplier defect escapes</span></a></li>
+                <li><a href="#proj-notification"><strong>2 days</strong> <span>faster containment</span></a></li>
             </ul>
-            <p class="print-only">linkedin.com/in/jesus-a-saenz · github.com/Jesus-A-S-Git · jesus-a-s-git.github.io/Website</p>
+            <div class="cta">
+                <a class="btn btn-primary" href="https://www.linkedin.com/in/jesus-a-saenz/" target="_blank" rel="noopener">Message me on LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+                <a class="btn" href="assets/Jesus-A-Saenz-Resume.pdf" download>Download résumé (PDF)</a>
+                <a class="btn btn-quiet" href="https://github.com/Jesus-A-S-Git" target="_blank" rel="noopener">GitHub<span class="visually-hidden"> (opens in new tab)</span></a>
+            </div>
+            <p class="print-only"><a href="https://www.linkedin.com/in/jesus-a-saenz/">linkedin.com/in/jesus-a-saenz</a> · <a href="https://github.com/Jesus-A-S-Git">github.com/Jesus-A-S-Git</a> · <a href="https://jesus-a-s-git.github.io/Website/">jesus-a-s-git.github.io/Website</a></p>
         </header>
 
         <nav class="section-nav" aria-label="Sections">
             <ul>
-                <li><a href="#about">About</a></li>
                 <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#education">Education</a></li>
-                <li><a href="#projects">Projects</a></li>
                 <li><a href="#volunteering">Volunteering</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
@@ -106,41 +110,38 @@
                 <figcaption>Carbon fiber fabric on a loom at the University of Manchester. Photo: Christine Twigg, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener license">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Carbon_fibre_weave.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
             </figure>
 
-            <section id="about" class="section">
-                <h2>About</h2>
-                <p>My current work covers test plans, M&amp;P lab testing and specifications, and support for the shops that build composite parts. As a Supplier Quality Engineer I was on Boeing's Notice of Investigation team.</p>
-                <p>Earlier I worked at Leonardo DRS, Bell Helicopter Textron and Collins Aerospace, and did functional safety research with Amazon Robotics while at The University of Texas at Dallas, where I earned a B.S. in Mechanical Engineering and an M.S. in Systems Engineering and Management.</p>
-                <p>I'm interested in materials and process (M&amp;P), quality and supplier engineering roles on flight hardware. Outside work I volunteer with SHPE Puget Sound.</p>
-            </section>
-
             <section id="experience" class="section">
                 <h2>Experience</h2>
-                <ol class="entries">
-                    <li class="entry">
-                        <div class="entry-head">
-                            <h3>Materials, Physics &amp; Process Engineer III</h3>
-                            <span class="date">Jan 2026 – present</span>
-                        </div>
-                        <p class="org">Boeing</p>
-                        <ul class="bullets">
-                            <li>Develop and qualify composite materials and processing methods, and approve equipment, materials and processes for production use.</li>
-                            <li>Write and run test plans and direct testing in the Materials &amp; Processes Laboratory; write reports and contribute to material, tooling and process specifications.</li>
-                            <li>Lead root cause investigations on material and process issues and see corrective and preventive actions through to closure.</li>
-                            <li>Provide M&amp;P support for composite part fabrication, working with Design, Manufacturing, Quality Engineering and Procurement.</li>
-                        </ul>
-                    </li>
-                    <li class="entry">
-                        <div class="entry-head">
-                            <h3>Supplier Quality Engineer</h3>
-                            <span class="date">Jul 2023 – Dec 2025</span>
-                        </div>
-                        <p class="org">Boeing Commercial Airplanes, Notice of Investigation team</p>
-                        <ul class="bullets">
-                            <li>Ran more than 50 investigations into supplier defect escapes, leading root cause analysis and containment of affected parts.</li>
-                            <li>Led a 13-person team that built one standard notification package for more than 3,000 suppliers, changing how they report ongoing quality issues to Boeing. Escapes fell 17% and containment time dropped by two days.</li>
-                            <li>Trended suspect nonconformances across the supply chain to decide where corrective action was needed, and reported daily to the Director and Vice Director of Quality on open escapes.</li>
-                            <li>Rolled out the Initial Production Verification Tool at suppliers to catch problems at first production, across requirements from machined detail parts to wire bundles (WIRS).</li>
-                        </ul>
+                <ol class="entries timeline">
+                    <li class="entry entry-group">
+                        <p class="org org-lead">Boeing</p>
+                        <ol class="roles">
+                            <li>
+                                <div class="entry-head">
+                                    <h3>Materials, Physics &amp; Process Engineer&nbsp;III <span class="badge">Current</span></h3>
+                                    <span class="date">Jan 2026 – present</span>
+                                </div>
+                                <ul class="bullets">
+                                    <li>Develop and qualify composite materials and processing methods, and approve equipment, materials and processes for production use.</li>
+                                    <li>Write and run test plans and direct testing in the Materials &amp; Processes Laboratory; write reports and contribute to material, tooling and process specifications.</li>
+                                    <li>Lead root cause investigations on material and process issues and see corrective and preventive actions through to closure.</li>
+                                    <li>Provide M&amp;P support for composite part fabrication, working with Design, Manufacturing, Quality Engineering and Procurement.</li>
+                                </ul>
+                            </li>
+                            <li id="exp-sqe">
+                                <div class="entry-head">
+                                    <h3>Supplier Quality Engineer</h3>
+                                    <span class="date">Jul 2023 – Dec 2025</span>
+                                </div>
+                                <p class="org">Boeing Commercial Airplanes, Notice of Investigation team</p>
+                                <ul class="bullets">
+                                    <li>Ran more than 50 investigations into supplier defect escapes, leading root cause analysis and containment of affected parts.</li>
+                                    <li>Led a 13-person team that built one standard notification package for more than 3,000 suppliers, changing how they report ongoing quality issues to Boeing. Escapes fell 17% and containment time dropped by two days. <a class="more" href="#proj-notification">Project details<span class="visually-hidden">: one notification process for 3,000+ suppliers</span></a></li>
+                                    <li>Trended suspect nonconformances across the supply chain to decide where corrective action was needed, and reported daily to the Director and Vice Director of Quality on open escapes.</li>
+                                    <li>Rolled out the Initial Production Verification Tool at suppliers to catch problems at first production, across requirements from machined detail parts to wire bundles (WIRS).</li>
+                                </ul>
+                            </li>
+                        </ol>
                     </li>
                     <li class="entry">
                         <div class="entry-head">
@@ -149,10 +150,10 @@
                         </div>
                         <p class="org">Bell Helicopter Textron</p>
                         <ul class="bullets">
-                            <li>Built a 3D training program on composite autoclave processing and advanced repair for bonding, paint and repair technicians; retention rose 11% and training delinquencies fell 7%.</li>
+                            <li>Built a 3D training program on composite autoclave processing and advanced repair for bonding, paint and repair technicians; retention rose 11% and training delinquencies fell 7%. <a class="more" href="#proj-repair">Project details<span class="visually-hidden">: composite repair training</span></a></li>
                         </ul>
                     </li>
-                    <li class="entry">
+                    <li class="entry entry--compact">
                         <div class="entry-head">
                             <h3>Functional Safety Systems Researcher</h3>
                             <span class="date">Jan 2022 – May 2022</span>
@@ -160,10 +161,10 @@
                         <p class="org">The University of Texas at Dallas, with Amazon Robotics</p>
                         <ul class="bullets">
                             <li>Helped design a functional safety requirements system for a lithium-ion battery.</li>
-                            <li>Wrote a Python and MATLAB simulation to predict battery life cycle from test data, and presented results monthly.</li>
+                            <li>Wrote a Python and MATLAB simulation to predict battery life cycle from test data, and presented results monthly. <a class="more" href="#proj-battery">Project details<span class="visually-hidden">: battery life-cycle model</span></a></li>
                         </ul>
                     </li>
-                    <li class="entry">
+                    <li class="entry entry--compact">
                         <div class="entry-head">
                             <h3>Quality Engineer Intern</h3>
                             <span class="date">May 2021 – Aug 2021</span>
@@ -174,7 +175,7 @@
                             <li>Wrote a standard procedure for airplane power and controls design.</li>
                         </ul>
                     </li>
-                    <li class="entry">
+                    <li class="entry entry--compact">
                         <div class="entry-head">
                             <h3>Quality Assurance Technician</h3>
                             <span class="date">May 2020 – May 2021</span>
@@ -189,16 +190,58 @@
                 </ol>
             </section>
 
+            <section id="projects" class="section">
+                <h2>Selected projects</h2>
+                <p class="note">A few projects in more detail. I've left out proprietary and export-controlled specifics.</p>
+
+                <article class="project" id="proj-notification">
+                    <h3>One notification process for 3,000+ suppliers</h3>
+                    <p class="project-meta">Boeing Commercial Airplanes, 2023–2025</p>
+                    <p class="project-result">Escapes −17% · containment −2 days</p>
+                    <p>Suppliers told Boeing about ongoing quality problems in different ways, which slowed down containment when a defect escaped. I led a 13-person team that put together one notification process, with guidance and tools, for suppliers to follow. It went out to more than 3,000 suppliers and gave the investigation team consistent information to work from. Escapes fell 17%, and containment time fell by two days.</p>
+                </article>
+
+                <article class="project has-figure" id="proj-repair">
+                    <figure>
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/ILA_Berlin_2012_PD_346.JPG?width=800" width="800" height="533" loading="lazy" decoding="async" alt="Carbon composite panel being scarfed by a milling machine in preparation for a patch repair">
+                        <figcaption>Scarfing a composite panel before a patch repair. Photo: Bin im Garten, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:ILA_Berlin_2012_PD_346.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Composite repair training</h3>
+                        <p class="project-meta">Bell Helicopter Textron, 2022</p>
+                        <p class="project-result">Retention +11% · delinquencies −7%</p>
+                        <p>Technicians doing bonding, paint and repair work were falling behind on training, and that showed up as compliance issues. I built a 3D training program on autoclave processing and advanced composite repair to go alongside the existing courses. Retention went up 11% and delinquencies dropped 7%.</p>
+                    </div>
+                </article>
+
+                <article class="project has-figure" id="proj-battery">
+                    <figure>
+                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/18650_and_21700_lithium_ion_battery_cell.jpg?width=800" width="800" height="600" loading="lazy" decoding="async" alt="An 18650 and a 21700 cylindrical lithium-ion cell side by side">
+                        <figcaption>18650 and 21700 lithium-ion cells. Photo: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
+                    </figure>
+                    <div>
+                        <h3>Battery life-cycle model</h3>
+                        <p class="project-meta">Research at The University of Texas at Dallas, with Amazon Robotics, 2022</p>
+                        <p>Amazon Robotics needed functional safety requirements for a lithium-ion battery. Alongside the requirements work, I wrote a Python and MATLAB model that estimates the battery's life cycle from test data, and presented the results to their engineers each month.</p>
+                    </div>
+                </article>
+
+                <article class="project" id="proj-mri">
+                    <h3>MRI patient assistance device</h3>
+                    <p class="project-meta">UT Southwestern Medical Center, senior design, 2021–2022</p>
+                    <p>Some patients who needed an MRI couldn't use the equipment the facility had. As lead designer on a student team, I worked with a physical therapist and medical faculty to prototype an assistance device using CAD and rapid prototyping.</p>
+                </article>
+            </section>
+
             <section id="skills" class="section">
                 <h2>Skills</h2>
                 <dl class="skills">
-                    <div><dt>Materials &amp; processes</dt><dd>Composite material and process qualification, test planning, M&amp;P lab testing, material and process specifications, composite fabrication support</dd></div>
-                    <div><dt>Composite processes</dt><dd>Prepreg layup and autoclave cure, out-of-autoclave cure, automated fiber placement (AFP), adhesive bonding, composite repair, NDI (ultrasonic inspection)</dd></div>
-                    <div><dt>Quality</dt><dd>Supplier quality, defect escape investigation, containment, root cause and corrective action (RCCA), CAPA, MRB, nonconformance trending, initial production verification, AS9100</dd></div>
-                    <div><dt>Systems</dt><dd>Systems architecture, SysML, risk assessment, functional safety</dd></div>
-                    <div><dt>Software</dt><dd>SQL, Python, MATLAB, Power BI, Tableau, Java</dd></div>
-                    <div><dt>CAD &amp; inspection</dt><dd>SolidWorks, Creo, AutoCAD, CMM, depth gages, tolerance stack-up</dd></div>
-                    <div><dt>Languages</dt><dd>English, Spanish</dd></div>
+                    <div><dt>Materials &amp; processes</dt><dd><ul class="tags"><li>Composite material and process qualification</li><li>test planning</li><li>M&amp;P lab testing</li><li>material and process specifications</li><li>composite fabrication support</li></ul></dd></div>
+                    <div><dt>Composite processes</dt><dd><ul class="tags"><li>Prepreg layup and autoclave cure</li><li>out-of-autoclave cure</li><li>automated fiber placement (AFP)</li><li>adhesive bonding</li><li>composite repair</li><li>NDI (ultrasonic inspection)</li></ul></dd></div>
+                    <div><dt>Quality</dt><dd><ul class="tags"><li>Supplier quality</li><li>defect escape investigation</li><li>containment</li><li>root cause and corrective action (RCCA)</li><li>CAPA</li><li>MRB</li><li>nonconformance trending</li><li>initial production verification</li><li>AS9100</li></ul></dd></div>
+                    <div><dt>Systems</dt><dd><ul class="tags"><li>Systems architecture</li><li>SysML</li><li>risk assessment</li><li>functional safety</li></ul></dd></div>
+                    <div><dt>Software</dt><dd><ul class="tags"><li>SQL</li><li>Python</li><li>MATLAB</li><li>Power BI</li><li>Tableau</li><li>Java</li></ul></dd></div>
+                    <div><dt>CAD &amp; inspection</dt><dd><ul class="tags"><li>SolidWorks</li><li>Creo</li><li>AutoCAD</li><li>CMM</li><li>depth gages</li><li>tolerance stack-up</li></ul></dd></div>
                 </dl>
             </section>
 
@@ -228,51 +271,10 @@
                 </ul>
             </section>
 
-            <section id="projects" class="section">
-                <h2>Selected projects</h2>
-                <p class="note">A few projects in more detail. I've left out proprietary and export-controlled specifics.</p>
-
-                <article class="project">
-                    <h3>One notification process for 3,000+ suppliers</h3>
-                    <p class="project-meta">Boeing Commercial Airplanes, 2023–2025</p>
-                    <p>Suppliers told Boeing about ongoing quality problems in different ways, which slowed down containment when a defect escaped. I led a 13-person team that put together one notification process, with guidance and tools, for suppliers to follow. It went out to more than 3,000 suppliers and gave the investigation team consistent information to work from. Escapes fell 17%, and containment time fell by two days.</p>
-                </article>
-
-                <article class="project has-figure">
-                    <figure>
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/ILA_Berlin_2012_PD_346.JPG?width=800" width="800" height="533" loading="lazy" decoding="async" alt="Carbon composite panel being scarfed by a milling machine in preparation for a patch repair">
-                        <figcaption>Scarfing a composite panel before a patch repair. Photo: Bin im Garten, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener license">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:ILA_Berlin_2012_PD_346.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
-                    </figure>
-                    <div>
-                        <h3>Composite repair training</h3>
-                        <p class="project-meta">Bell Helicopter Textron, 2022</p>
-                        <p>Technicians doing bonding, paint and repair work were falling behind on training, and that showed up as compliance issues. I built a 3D training program on autoclave processing and advanced composite repair to go alongside the existing courses. Retention went up 11% and delinquencies dropped 7%.</p>
-                    </div>
-                </article>
-
-                <article class="project has-figure">
-                    <figure>
-                        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/18650_and_21700_lithium_ion_battery_cell.jpg?width=800" width="800" height="600" loading="lazy" decoding="async" alt="An 18650 and a 21700 cylindrical lithium-ion cell side by side">
-                        <figcaption>18650 and 21700 lithium-ion cells. Photo: <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener license">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:18650_and_21700_lithium_ion_battery_cell.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>.</figcaption>
-                    </figure>
-                    <div>
-                        <h3>Battery life-cycle model</h3>
-                        <p class="project-meta">Research at The University of Texas at Dallas, with Amazon Robotics, 2022</p>
-                        <p>Amazon Robotics needed functional safety requirements for a lithium-ion battery. Alongside the requirements work, I wrote a Python and MATLAB model that estimates the battery's life cycle from test data, and presented the results to their engineers each month.</p>
-                    </div>
-                </article>
-
-                <article class="project">
-                    <h3>MRI patient assistance device</h3>
-                    <p class="project-meta">UT Southwestern Medical Center, senior design, 2021–2022</p>
-                    <p>Some patients who needed an MRI couldn't use the equipment the facility had. As lead designer on a student team, I worked with a physical therapist and medical faculty to prototype an assistance device using CAD and rapid prototyping.</p>
-                </article>
-            </section>
-
             <section id="volunteering" class="section">
-                <span id="leadership" aria-hidden="true"></span>
+                <span id="leadership" class="anchor-alias" aria-hidden="true"></span>
                 <h2>Volunteering</h2>
-                <ol class="entries">
+                <ol class="entries timeline">
                     <li class="entry">
                         <div class="entry-head">
                             <h3>Director of Community Outreach</h3>
@@ -292,9 +294,14 @@
                 </ol>
             </section>
 
-            <section id="contact" class="section">
+            <section id="contact" class="section contact-card">
                 <h2>Contact</h2>
-                <p>The easiest way to reach me is a message on <a href="https://www.linkedin.com/in/jesus-a-saenz/" target="_blank" rel="noopener">LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>.</p>
+                <p>I'm interested in materials and process (M&amp;P), quality and supplier engineering roles on flight hardware. The easiest way to reach me is a message on LinkedIn.</p>
+                <div class="cta">
+                    <a class="btn btn-primary" href="https://www.linkedin.com/in/jesus-a-saenz/" target="_blank" rel="noopener">Message me on LinkedIn<span class="visually-hidden"> (opens in new tab)</span></a>
+                    <a class="btn" href="assets/Jesus-A-Saenz-Resume.pdf" download>Download résumé (PDF)</a>
+                    <button type="button" class="btn btn-quiet" data-print hidden>Print this page</button>
+                </div>
             </section>
         </main>
 

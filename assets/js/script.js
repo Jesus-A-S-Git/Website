@@ -30,9 +30,9 @@
         if (darkQuery.addEventListener) darkQuery.addEventListener('change', syncToggle);
     }
 
-    // "Print résumé" uses the print stylesheet; also hidden until JS runs
-    document.querySelectorAll('[data-print-item]').forEach(function (li) { li.hidden = false; });
+    // "Print this page" uses the print stylesheet; hidden until JS runs
     document.querySelectorAll('[data-print]').forEach(function (btn) {
+        btn.hidden = false;
         btn.addEventListener('click', function () { window.print(); });
     });
     // Give "Save as PDF" a clean default file name
@@ -83,7 +83,8 @@
         // Remember which section a followed link (or the page's #hash) points at; forget it once the reader scrolls
         var pinned = -1;
         function pinHash() {
-            var id = location.hash.slice(1) === 'leadership' ? 'volunteering' : location.hash.slice(1);
+            var id = location.hash.slice(1);
+            id = { leadership: 'volunteering' }[id] || id;
             pinned = sections.map(function (s) { return s.id; }).indexOf(id);
         }
         pinHash();
@@ -99,17 +100,15 @@
         update();
     }
 
-    // If a photo can't load, drop its figure rather than show a broken image
+    // If a photo can't load, keep its box (the CSS weave shows instead) and hide
+    // the now-meaningless credit; nothing moves, so there's no layout shift
     document.querySelectorAll('figure img').forEach(function (img) {
-        function hide() {
-            var fig = img.closest('figure');
-            if (fig) fig.remove();
-            document.querySelectorAll('.project.has-figure').forEach(function (p) {
-                if (!p.querySelector('figure')) p.classList.remove('has-figure');
-            });
+        function fail() {
+            img.closest('figure').classList.add('is-fallback');
+            img.alt = '';
         }
-        if (img.complete && img.naturalWidth === 0) hide();
-        else img.addEventListener('error', hide);
+        if (img.complete && img.naturalWidth === 0) fail();
+        else img.addEventListener('error', fail);
     });
 
     var year = document.getElementById('year');
