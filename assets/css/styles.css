@@ -260,11 +260,13 @@ main:focus { outline: none; }
 .theme-toggle:hover, .theme-toggle:focus-visible { color: var(--heading); border-color: var(--muted); }
 .theme-toggle .icon-sun { display: none; }
 
-/* "At a glance": a carbon panel that looks the same in both themes */
+/* "At a glance": a carbon panel that looks the same in both themes.
+   The label above it says which role the figures come from. */
+.glance-label { margin: 1.75rem 0 0.45rem; font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.02em; color: var(--muted); }
 .glance {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    margin: 1.75rem 0 0;
+    margin: 0;
     border-radius: 6px;
     overflow: hidden;
     background: var(--weave), var(--carbon);
@@ -621,7 +623,9 @@ figcaption a { color: inherit; }
     .intro { max-width: none; margin: 0.4rem 0 0; font-size: 1rem; }
 
     /* Glance strip becomes one line of figures */
-    .glance { display: flex; flex-wrap: wrap; gap: 0.05rem 0.6rem; margin: 0.3rem 0 0; border-radius: 0; background: none; color: #000; box-shadow: none !important; }
+    .glance-label { margin: 0.3rem 0 0; font-size: 1rem; font-weight: 600; letter-spacing: 0; color: #000; }
+    .glance-label::after { content: ':'; }
+    .glance { display: flex; flex-wrap: wrap; gap: 0.05rem 0.6rem; margin: 0.1rem 0 0; border-radius: 0; background: none; color: #000; box-shadow: none !important; }
     .glance li + li { border: 0; }
     .glance a { display: inline; padding: 0; }
     .glance strong { display: inline; font: 600 1rem/1.38 'Inter', system-ui, sans-serif; color: #000; }
