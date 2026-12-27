@@ -15,7 +15,7 @@ const out = path.join(root, 'assets', 'Jesus-A-Saenz-Resume.pdf');
 const meta = {
     '/Author': 'Jesus A. Saenz',
     '/Subject': 'Résumé: Materials, Physics & Process Engineer, composites and supplier quality',
-    '/Keywords': 'composites, M&P, supplier quality, RCCA, AS9100',
+    '/Keywords': 'composites, materials and processes, M&P, Supplier Quality Engineer, SQE, supplier quality, defect escape investigation, containment, root cause and corrective action, RCCA, CAPA, MRB, nonconformance, AS9100, Lean Six Sigma',
     '/Creator': 'tools/make-pdf.js'
 };
 const setMeta = [

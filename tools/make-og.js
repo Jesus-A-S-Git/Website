@@ -13,13 +13,14 @@ const card = `<!DOCTYPE html>
 <style>
     :root { color-scheme: light; }
     html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #fbfaf8; }
-    .og { box-sizing: border-box; display: flex; flex-direction: column; height: 630px; padding: 64px 88px 72px;
+    .og { box-sizing: border-box; display: flex; flex-direction: column; height: 630px; padding: 60px 88px 64px;
           border-top: 10px solid #9a3412; }
     .og .eyebrow { margin: 0 0 22px; font-size: 20px; letter-spacing: 0.08em; color: #9a3412; }
     .og .name { margin: 0; font: 600 92px/1.02 'Source Serif 4', Georgia, serif; letter-spacing: -0.02em; color: #1c1b19; }
     .og .title { margin: 18px 0 0; font: 500 32px/1.3 'Inter', sans-serif; color: #1c1b19; }
     .og .meta { margin: 10px 0 0; font: 400 22px/1.4 'Inter', sans-serif; color: #6b6862; }
-    .og .glance { margin: auto 0 0; border-radius: 10px; }
+    .og .glance-label { margin: auto 0 12px; font-size: 19px; color: #6b6862; }
+    .og .glance { margin: 0; border-radius: 10px; }
     .og .glance li { animation: none; padding: 22px 28px 24px; }
     .og .glance strong { font-size: 54px; line-height: 1.05; }
     .og .glance span { margin-top: 8px; font-size: 19px; line-height: 1.3; }
@@ -29,6 +30,7 @@ const card = `<!DOCTYPE html>
     <h1 class="name">Jesus A. Saenz</h1>
     <p class="title">Materials, Physics &amp; Process Engineer III at Boeing</p>
     <p class="meta">Seattle area, WA · U.S. citizen · English and Spanish</p>
+    <p class="glance-label">Supplier Quality Engineer at Boeing, 2023–2025</p>
     <ul class="glance">
         <li><strong>50+</strong> <span>defect-escape investigations led</span></li>
         <li><strong>3,000+</strong> <span>suppliers on one notification process</span></li>
