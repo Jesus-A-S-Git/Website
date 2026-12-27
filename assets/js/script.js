@@ -30,12 +30,7 @@
         if (darkQuery.addEventListener) darkQuery.addEventListener('change', syncToggle);
     }
 
-    // "Print this page" uses the print stylesheet; hidden until JS runs
-    document.querySelectorAll('[data-print]').forEach(function (btn) {
-        btn.hidden = false;
-        btn.addEventListener('click', function () { window.print(); });
-    });
-    // Give "Save as PDF" a clean default file name
+    // Give "Save as PDF" (Ctrl+P) a clean default file name
     var prevTitle = document.title;
     window.addEventListener('beforeprint', function () {
         prevTitle = document.title;
@@ -43,8 +38,17 @@
     });
     window.addEventListener('afterprint', function () { document.title = prevTitle; });
 
+    // Section nav: show the name in the bar once the header has scrolled away
+    var nav = document.querySelector('.section-nav');
+    var masthead = document.querySelector('.masthead');
+    if (nav && masthead && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+            nav.classList.toggle('is-stuck', !entries[0].isIntersecting);
+        }, { rootMargin: '28px 0px 0px 0px' }).observe(masthead);   // 28px = the nav's top margin
+    }
+
     // Section nav: mark the section currently in view
-    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.section-nav a[href^="#"]'));
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.section-nav li:not(.nav-home) a[href^="#"]'));
     var sections = navLinks.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
     if (navLinks.length && sections.every(Boolean)) {
         var navList = navLinks[0].closest('ul');
